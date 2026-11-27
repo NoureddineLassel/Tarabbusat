@@ -143,7 +143,7 @@
 
   /* ================= الإطار: الترويسة، شريط العنوان، القائمة ================= */
   const ic = (n, c) => window.UI_ICONS.icon(n, c);
-  const THEME_SW = { glass: '', violet: '#5236c8', green: '#117a63', blue: '#2160c4', bordeaux: '#96284d', sand: '#a1661a', dark: '#1a1830' };
+  const THEME_SW = { glass: '', violet: '#5236c8', green: '#117a63', blue: '#2160c4', bordeaux: '#96284d', sand: '#a14d24', dark: '#1a1830' };
   const DEFAULT_ROLE = 'رئيس القسم المساعد';
   function roleText() { const r = P().vdTitle || DEFAULT_ROLE; return r === DEFAULT_ROLE ? t('role.default') : r; }
   function myDept() { const f = facById(P().myFaculty); return f && P().myDept ? f.depts.find(d => d.id === P().myDept) : null; }
@@ -175,7 +175,7 @@
       <div class="brand">${U.logo}<span class="wordmark">Tarabbusat</span></div>
       <div class="vsep"></div>
       <div class="inst"><b>${esc(instName())}</b>${f ? `<span>${esc(nm(f))}</span>` : ''}${d ? `<span>${esc(nm(d))}</span>` : ''}</div>
-      <div class="hero-wrap">${U.hero}</div>
+      <div class="hero-wrap">${U.hero(t('origin'))}</div>
       <div class="tools">
         <div class="tools-row">
           <div class="seg" role="group" aria-label="${t('lang')}">${[['ar', 'ع'], ['fr', 'FR'], ['en', 'EN']].map(([k, l]) => `<button class="${I.lang === k ? 'on' : ''}" data-act="set-lang" data-v="${k}" title="${k === 'ar' ? 'العربية' : k === 'fr' ? 'Français' : 'English'}">${l}</button>`).join('')}</div>
@@ -200,7 +200,7 @@
     [y - 1, y, y + 1].forEach(v => years.add(String(v)));
     document.getElementById('side').innerHTML = `<nav id="nav">${nav.map(([v, i, l]) => `<a href="#${v}" data-v="${v}">${ic(i)}<span>${l}</span></a>`).join('')}</nav>
       ${MODE === 'admin' ? `<div class="fy"><label>${t('fy')}<select id="fySelect">${[...years].sort().map(v => `<option ${v === String(st.fy) ? 'selected' : ''}>${v}</option>`).join('')}</select></label></div>` : ''}
-      <div class="ver">Tarabbusat 1.3</div><div class="side-globe">${ic('globe')}</div>`;
+      <div class="ver">Tarabbusat 1.4</div><div class="side-globe">${ic('globe')}</div>`;
     const fy = document.getElementById('fySelect');
     if (fy) fy.onchange = e => { P().fy = e.target.value; save(); renderChrome(); route(); };
     markNav();

@@ -54,37 +54,9 @@
     <path d="M51 16v11" stroke="var(--accent)" stroke-width="2.4" stroke-linecap="round"/><circle cx="51" cy="28.5" r="2.6" fill="var(--accent)"/>
   </svg>`;
 
-  /* الرسم العلوي: كرة أرضية، مسار طائرة، ومعالم (برج إيفل، بيغ بن، مقام الشهيد) */
-  const hero = `<svg class="hero-art" viewBox="0 0 640 150" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
-    <defs>
-      <radialGradient id="hg" cx="40%" cy="30%" r="75%"><stop offset="0" stop-color="var(--brand-2)"/><stop offset="1" stop-color="var(--brand)"/></radialGradient>
-      <pattern id="hd" width="9" height="9" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.3" fill="var(--brand)" opacity=".18"/></pattern>
-    </defs>
-    <ellipse cx="160" cy="70" rx="150" ry="60" fill="url(#hd)"/>
-    <circle cx="300" cy="178" r="112" fill="url(#hg)"/>
-    <path d="M188 178h224M300 66c38 38 38 186 0 224M300 66c-38 38-38 186 0 224M210 112c58 22 122 22 180 0" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="2"/>
-    <path d="M208 140c-10-60 40-110 120-118" fill="none" stroke="var(--brand)" stroke-width="2.4" stroke-dasharray="2 7" stroke-linecap="round"/>
-    <g transform="translate(332 4) rotate(18)" fill="var(--brand-deep)"><path d="M0 14 38 10 46 0h6l-4 11 18 1 6-6h4l-3 9 3 9h-4l-6-6-18 1 4 11h-6l-8-10L0 20z"/></g>
-    <g fill="var(--brand-deep)" opacity=".85">
-      <path d="M452 150h44l-10-24-3-36-4-40-2-30h-6l-2 30-4 40-3 36zM465 118h18M469 88h10"/>
-      <path d="M466 150c0-12 4-20 8-20s8 8 8 20z" fill="var(--panel)"/>
-      <rect x="520" y="52" width="22" height="98"/><path d="M516 52h30l-15-30z"/><circle cx="531" cy="70" r="6" fill="var(--panel)"/>
-      <path d="M572 150c2-40 6-80 14-118 3 38 1 80-4 118zM588 150c4-36 12-70 26-104-2 38-8 74-16 104zM600 150c8-24 20-48 36-70-8 28-18 52-26 70z" opacity=".9"/>
-      <path d="M560 150h84v-6h-84z"/>
-    </g>
-  </svg>`;
-
-  /* رسم بطاقة التصفية: كرة وكتب */
-  const globeBooks = `<svg class="side-art" viewBox="0 0 200 170" aria-hidden="true">
-    <rect x="40" y="128" width="120" height="16" rx="3" fill="var(--brand-deep)"/>
-    <rect x="48" y="112" width="104" height="16" rx="3" fill="var(--accent)"/>
-    <rect x="44" y="96" width="112" height="16" rx="3" fill="var(--brand)"/>
-    <path d="M52 101h96M56 117h88M48 133h104" stroke="#fff" stroke-opacity=".5" stroke-width="2"/>
-    <circle cx="100" cy="55" r="40" fill="var(--brand-2)"/><circle cx="100" cy="55" r="40" fill="none" stroke="var(--brand)" stroke-width="3"/>
-    <path d="M60 55h80M100 15c16 16 16 64 0 80M100 15c-16 16-16 64 0 80" fill="none" stroke="var(--brand)" stroke-width="2" opacity=".6"/>
-    <path d="M52 72c30 18 80 10 102-26" fill="none" stroke="var(--accent)" stroke-width="3" stroke-linecap="round"/>
-    <g transform="translate(140 16) rotate(28) scale(.6)" fill="var(--brand-deep)"><path d="M0 14 38 10 46 0h6l-4 11 18 1 6-6h4l-3 9 3 9h-4l-6-6-18 1 4 11h-6l-8-10L0 20z"/></g>
-  </svg>`;
+  /* الرسم العلوي ورسم بطاقة التصفية: مولّدان في hero-art.js (كرة منقطة من بيانات حقيقية + مسارات من بسكرة) */
+  const hero = label => (global.HERO_ART || '').replace('{{ORIGIN}}', label || 'بسكرة');
+  const globeBooks = global.MINI_GLOBE || '';
 
   const avatar = `<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="24" fill="var(--brand-2)"/><circle cx="24" cy="19" r="8" fill="var(--brand)"/><path d="M9 41c2.5-8 8-12 15-12s12.5 4 15 12a23 23 0 0 1-30 0z" fill="var(--brand-deep)"/></svg>`;
 
